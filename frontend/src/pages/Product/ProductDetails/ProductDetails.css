@@ -447,3 +447,33 @@
     padding-top: 110px;
   }
 }
+
+.ai-review-summary {
+  background: #f7f1fb;
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin:   100px 0px 50px 0px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: 0 2px 12px rgba(128,0,64,0.07);
+}
+.icon-sparkles {
+  font-size: 2em;
+  color: #800040;
+}
+.write-review-btn {
+  background: #ffa726;
+  color: #111;
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-size: 1em;
+  border: none;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+.review-message {
+  color: #920202;
+  margin-bottom: 20px;
+}
