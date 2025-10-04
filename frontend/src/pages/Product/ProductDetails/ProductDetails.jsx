@@ -81,11 +81,21 @@ export default function ProductDetails() {
     .map((r, idx) => `Review ${idx + 1} (${r.rating || 0} stars): ${r.comment}`)
     .join('\n');
 
-  return `You are a professional product reviewer. Summarize the following customer reviews for the product "${product.name}". 
-First, identify positive reviews (ratings 4-5) and negative reviews (ratings 1-3), then write a coherent, well-crafted paragraph combining both perspectives. 
-Highlight recurring themes, strengths, weaknesses, and overall customer sentiment. 
-Avoid bullet points; write it as polished, professional text.
+  return `Summarize the following customer reviews for "${product.name}" in a short, customer-friendly paragraph.
 
+Include only those reviews that actually discuss the product's features, quality, performance, or purchase experience.
+
+Completely ignore and do not mention any reviews containing cuss words, inappropriate language, personal attacks, off-topic remarks, spam, or political content.
+
+Highlight the product’s main strengths and recurring positive feedback, but also mention any significant concerns or negatives if present.
+
+Limit the summary to 3–4 sentences so customers can quickly understand the overall reputation of the product and make a confident buying decision.
+
+Use direct, easy-to-understand language, and avoid repetition or technical jargon.
+
+Conclude with a clear statement on whether the majority of reviewers recommend the product or express reservations.
+
+Customer reviews:
 ${reviewsWithStars}`;
 }, [product]);
 
