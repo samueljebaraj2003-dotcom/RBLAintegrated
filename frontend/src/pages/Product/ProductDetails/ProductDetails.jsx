@@ -10,7 +10,6 @@ import ReviewStars from '../../User/Reviews/ReviewStars';
 import ReviewList from '../../User/Reviews/ReviewList';
 import { Sparkles } from 'lucide-react';
 import './ProductDetails.css';
-import { usePollinationsText } from '@pollinations/react';
 import ReactMarkdown from 'react-markdown';
 
 export default function ProductDetails() {
@@ -29,6 +28,8 @@ export default function ProductDetails() {
   const [addingToCart, setAddingToCart] = useState(false);
   const [canReview, setCanReview] = useState(false);
   const [reviewMessage, setReviewMessage] = useState('');
+  const [summary, setSummary] = useState("");
+  const [summaryLoading, setSummaryLoading] = useState(false);
 
   // Fetch product data
   useEffect(() => {
@@ -90,13 +91,40 @@ ${reviewsWithStars}`;
 
 
 
-  const pollinationSummary = usePollinationsText(
-  pollinationsPrompt || "No reviews to summarize.",
-  {
-    model: "openai",
-    systemPrompt: "You are a professional assistant who writes clear, polished, and professional summaries of product reviews, considering star ratings and differentiating positive vs negative feedback."
+ useEffect(() => {
+  if (!pollinationsPrompt) {
+    setSummary("No reviews to summarize.");
+    return;
   }
-);
+  setSummaryLoading(true);
+  setSummary(""); // Clear before reload
+
+  // Debug: log the prompt sent to backend
+  console.log('[ProductDetails] Prompt sent to backend:', pollinationsPrompt);
+
+  fetch("http://localhost:5000/api/ai/summary", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt: pollinationsPrompt, model: 'openai' }),
+  })
+    .then(res => res.json())
+    .then(data => {
+      // Debug: log response from backend
+      console.log('[ProductDetails] Response from backend:', data);
+      if (data.error) {
+        setSummary("AI summary error. Please try again.");
+      } else {
+        setSummary(data.completion || data.summary || "No summary available.");
+      }
+    })
+    .catch((err) => {
+      // Debug: log fetch error
+      console.error('[ProductDetails] Fetch error:', err);
+      setSummary("Failed to fetch AI summary.");
+    })
+    .finally(() => setSummaryLoading(false));
+}, [pollinationsPrompt]);
+
 
 
 
@@ -242,12 +270,14 @@ ${reviewsWithStars}`;
 
       {/* AI Review Summary */}
       <div className="ai-review-summary">
-        <Sparkles className="icon-sparkles" />
-        <h3>AI Review Summary</h3>
-        <ReactMarkdown>
-          {pollinationSummary ?? "[Loading professional AI summary...]"}
-        </ReactMarkdown>
-      </div>
+    <Sparkles className="icon-sparkles" />
+    <h3>AI Review Summary</h3>
+    <ReactMarkdown>
+      {summaryLoading
+        ? "[Loading professional AI summary...]"
+        : summary}
+    </ReactMarkdown>
+  </div>
 
       {/* Review Form */}
       {isAuthenticated && (
