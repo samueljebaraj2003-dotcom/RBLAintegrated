@@ -347,6 +347,7 @@ const ProductList = () => {
                                 <th>Size (B×H)</th>
                                 <th>Stock</th>
                                 <th>Status</th>
+                                <th>Sentiment</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -386,6 +387,15 @@ const ProductList = () => {
                                         <span className={`status-badge ${product.isActive ? 'active' : 'inactive'}`}>
                                             {product.isActive ? 'Active' : 'Inactive'}
                                         </span>
+                                    </td>
+                                    <td>
+                                    {product.sentiment ? (
+                                        <span className={`sentiment-badge ${product.sentiment.toLowerCase()}`}>
+                                        {product.sentiment.charAt(0).toUpperCase() + product.sentiment.slice(1)}
+                                        </span>
+                                    ) : (
+                                        <span className="sentiment-badge neutral">N/A</span>
+                                    )}
                                     </td>
                                     <td>
                                         <div className="action-buttons">

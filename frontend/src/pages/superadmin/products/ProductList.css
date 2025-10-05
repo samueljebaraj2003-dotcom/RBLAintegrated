@@ -525,4 +525,25 @@
     width: 40px;
     height: 40px;
   }
+
+  .sentiment-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-block;
+  text-transform: capitalize;
+}
+.sentiment-badge.positive {
+  background-color: #4CAF50; /* Green */
+}
+.sentiment-badge.neutral {
+  background-color: #FFC107; /* Amber */
+  color: #333;
+}
+.sentiment-badge.negative {
+  background-color: #F44336; /* Red */
+}
+
 }

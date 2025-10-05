@@ -3,9 +3,10 @@
 const express = require('express');
 const router = express.Router();
 
+// POST /api/ai/summary
 router.post('/summary', async (req, res) => {
   try {
-    // Log incoming request body from frontend
+    // Log incoming request body from frontend/service
     console.log('[Proxy] Received prompt:', req.body);
 
     // Construct request body with required fields for Pollinations
@@ -48,7 +49,7 @@ router.post('/summary', async (req, res) => {
       // Pollinations returned plain text (likely a valid text completion)
       const textData = await response.text();
       console.log('[Proxy] Pollinations plain text response:', textData.substring(0, 200));
-      // Return as JSON with a summary field so frontend can handle it easily
+      // Return as JSON with a summary field so frontend/backend can handle it easily
       return res.json({ summary: textData });
     }
 
@@ -56,7 +57,7 @@ router.post('/summary', async (req, res) => {
     const data = await response.json();
     console.log('[Proxy] Response from Pollinations:', data);
 
-    // Send back Pollinations response to frontend
+    // Send back Pollinations response to frontend/backend
     res.json(data);
 
   } catch (err) {
@@ -66,4 +67,3 @@ router.post('/summary', async (req, res) => {
 });
 
 module.exports = router;
-

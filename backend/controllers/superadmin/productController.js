@@ -2,8 +2,10 @@
 const Product = require('../../models/Product');
 const Category = require('../../models/category');
 const AppError = require('../../utils/appError');
+const { getAllProductsWithSentiment } = require('../../services/productService');
 
-// Get all products (with optional filtering)
+
+// Get all products (with sentiment analysis)
 exports.getAllProducts = async (req, res, next) => {
     try {
         const { category, isActive, store } = req.query;
@@ -18,14 +20,8 @@ exports.getAllProducts = async (req, res, next) => {
         
         console.log('Filter:', filter);
 
-        // First check if there are any products at all
-        const totalProducts = await Product.countDocuments();
-        console.log('Total products in database:', totalProducts);
-
-        // Find products with filter
-        const products = await Product.find(filter)
-            .populate('category', 'name')
-            .sort({ createdAt: -1 });
+        // Fetch products with sentiment from service
+        const products = await getAllProductsWithSentiment(filter);
 
         console.log('Found products:', products.length);
         if (products.length === 0) {
@@ -47,6 +43,7 @@ exports.getAllProducts = async (req, res, next) => {
         next(new AppError(`Error fetching products: ${error.message}`, 500));
     }
 };
+
 
 // Get a single product
 exports.getProduct = async (req, res, next) => {

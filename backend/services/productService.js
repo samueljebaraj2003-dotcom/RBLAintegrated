@@ -1,5 +1,7 @@
 // Architect: SP
 const { Product } = require('../models');
+const Review = require('../models/user/Review');
+const { analyzeSentimentWithPollinations } = require('./pollinationsService');
 
 /**
  * Check if a product has sufficient stock
@@ -79,4 +81,43 @@ exports.restoreProductStock = async (orderItems) => {
     } catch (error) {
         throw error;
     }
+};
+
+/**
+ * Get all products with optional filtering and attach sentiment analysis
+ */
+exports.getAllProductsWithSentiment = async (filter) => {
+    const products = await Product.find(filter)
+        .populate('category', 'name')
+        .sort({ createdAt: -1 });
+
+    console.log('[productService] Fetched products:', products.length);
+
+    const productsWithSentiment = await Promise.all(products.map(async (product) => {
+        // Fetch all reviews for the product
+        const reviews = await Review.find({ product: product._id });
+        console.log(`[productService] Reviews for product ${product._id} (${product.name}):`, reviews.length);
+
+        const reviewTexts = reviews.map((r, idx) => `Review ${idx + 1} (${r.rating || 0} stars): ${r.comment}`);
+        console.log(`[productService] Review texts for product ${product._id}:`, reviewTexts);
+
+        // Call Pollinations API to analyze sentiment
+        try {
+            const sentimentData = await analyzeSentimentWithPollinations(reviewTexts);
+            console.log(`[productService] Sentiment data for product ${product._id}:`, sentimentData);
+
+            return {
+                ...product.toObject(),
+                sentiment: sentimentData.summary || 'No sentiment available'
+            };
+        } catch (error) {
+            console.error(`[productService] Pollinations API error for product ${product._id}:`, error);
+            return {
+                ...product.toObject(),
+                sentiment: 'Sentiment API error'
+            };
+        }
+    }));
+
+    return productsWithSentiment;
 };
