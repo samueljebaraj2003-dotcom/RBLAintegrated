@@ -11,6 +11,8 @@ import './ProductList.css';
 import ProductForm from './ProductForm';
 import EditProduct from './EditProduct';
 
+
+
 const ProductList = () => {
     const [products, setProducts] = useState([]);
     const [categories, setCategories] = useState([]);
@@ -30,26 +32,41 @@ const ProductList = () => {
     const [editingCategory, setEditingCategory] = useState(null);
     const stores = ['varnam', 'siragugal', 'vaagai'];
 
+    const ITEMS_PER_PAGE = 5;
+const [currentPage, setCurrentPage] = useState(1);
+
+const paginatedProducts = products.slice(
+  (currentPage - 1) * ITEMS_PER_PAGE,
+  currentPage * ITEMS_PER_PAGE
+);
+const totalPages = Math.ceil(products.length / ITEMS_PER_PAGE);
+
+
     useEffect(() => {
         fetchProducts();
         fetchCategories();
     }, []);
 
     const fetchProducts = async () => {
-        try {
-            setLoading(true);
-            console.log('Fetching products with filter:', filter);
-            const data = await getAllProducts(filter);
-            console.log('Fetched products:', data);
-            setProducts(data);
-            setError('');
-        } catch (error) {
-            console.error('Error fetching products:', error);
-            setError('Failed to load products. Please try again.');
-        } finally {
-            setLoading(false);
-        }
-    };
+    try {
+        setLoading(true);
+        console.log('Fetching products with filter:', filter);
+        const data = await getAllProducts({
+            ...filter,
+            page: currentPage,          // Add current page
+            limit: ITEMS_PER_PAGE       // Add items per page limit
+        });
+        console.log('Fetched products:', data);
+        setProducts(data);
+        setError('');
+    } catch (error) {
+        console.error('Error fetching products:', error);
+        setError('Failed to load products. Please try again.');
+    } finally {
+        setLoading(false);
+    }
+};
+
 
     const fetchCategories = async () => {
         try {
@@ -352,7 +369,7 @@ const ProductList = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {products.map(product => (
+                            {paginatedProducts.map(product => (
                                 <tr key={product._id} className={!product.isActive ? 'inactive-product' : ''}>
                                     <td>
                                         <div className="product-image">
@@ -426,6 +443,26 @@ const ProductList = () => {
                             ))}
                         </tbody>
                     </table>
+                    <div className="pagination-controls" style={{ margin: "1rem 0", textAlign: "center" }}>
+  <button
+    onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+    disabled={currentPage === 1}
+    style={{ marginRight: "0.5rem" }}
+  >
+    Prev
+  </button>
+  <span>
+    Page {currentPage} of {totalPages}
+  </span>
+  <button
+    onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+    disabled={currentPage === totalPages}
+    style={{ marginLeft: "0.5rem" }}
+  >
+    Next
+  </button>
+</div>
+
                 </div>
             )}
         </div>

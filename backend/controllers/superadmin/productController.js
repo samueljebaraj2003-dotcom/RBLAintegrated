@@ -4,24 +4,24 @@ const Category = require('../../models/category');
 const AppError = require('../../utils/appError');
 const { getAllProductsWithSentiment } = require('../../services/productService');
 
-
-// Get all products (with sentiment analysis)
+// Get all products (with sentiment analysis, paginated)
 exports.getAllProducts = async (req, res, next) => {
     try {
-        const { category, isActive, store } = req.query;
-        console.log('Query params:', { category, isActive, store });
-        
+        const { category, isActive, store, page = 1, limit = 5 } = req.query;
+        console.log('Query params:', { category, isActive, store, page, limit });
+
         // Build filter object
         const filter = {};
         if (category) filter.category = category;
         if (isActive === 'true') filter.isActive = true;
         if (isActive === 'false') filter.isActive = false;
         if (store) filter.store = store;
-        
-        console.log('Filter:', filter);
 
-        // Fetch products with sentiment from service
-        const products = await getAllProductsWithSentiment(filter);
+        console.log('Filter:', filter);
+        const totalCount = await Product.countDocuments(filter);
+
+        // Fetch paged products with sentiment
+        const products = await getAllProductsWithSentiment(filter, Number(page), Number(limit));
 
         console.log('Found products:', products.length);
         if (products.length === 0) {
@@ -36,6 +36,7 @@ exports.getAllProducts = async (req, res, next) => {
         res.status(200).json({
             status: 'success',
             count: products.length,
+            totalCount, 
             data: products
         });
     } catch (error) {
@@ -43,7 +44,6 @@ exports.getAllProducts = async (req, res, next) => {
         next(new AppError(`Error fetching products: ${error.message}`, 500));
     }
 };
-
 
 // Get a single product
 exports.getProduct = async (req, res, next) => {
@@ -90,7 +90,7 @@ exports.createProduct = async (req, res, next) => {
 exports.updateProduct = async (req, res, next) => {
     try {
         const product = await Product.findById(req.params.id);
-        
+
         if (!product) {
             return next(new AppError('Product not found', 404));
         }
@@ -115,7 +115,7 @@ exports.updateProduct = async (req, res, next) => {
 exports.deleteProduct = async (req, res, next) => {
     try {
         const product = await Product.findById(req.params.id);
-        
+
         if (!product) {
             return next(new AppError('Product not found', 404));
         }
@@ -135,13 +135,13 @@ exports.deleteProduct = async (req, res, next) => {
 exports.updateStock = async (req, res, next) => {
     try {
         const { stock } = req.body;
-        
+
         if (stock === undefined || stock < 0) {
             return next(new AppError('Please provide a valid stock value', 400));
         }
 
         const product = await Product.findById(req.params.id);
-        
+
         if (!product) {
             return next(new AppError('Product not found', 404));
         }
@@ -162,7 +162,7 @@ exports.updateStock = async (req, res, next) => {
 exports.updateAllStocks = async (req, res, next) => {
     try {
         const { stock } = req.body;
-        
+
         if (stock === undefined || stock < 0) {
             return next(new AppError('Please provide a valid stock value', 400));
         }
@@ -188,7 +188,7 @@ exports.updateAllStocks = async (req, res, next) => {
 exports.toggleActive = async (req, res, next) => {
     try {
         const product = await Product.findById(req.params.id);
-        
+
         if (!product) {
             return next(new AppError('Product not found', 404));
         }

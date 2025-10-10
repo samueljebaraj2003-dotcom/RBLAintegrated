@@ -84,12 +84,18 @@ exports.restoreProductStock = async (orderItems) => {
 };
 
 /**
- * Get all products with optional filtering and attach sentiment analysis
+ * Get all products with optional filtering and attach sentiment analysis (supports pagination)
+ * @param {object} filter - Mongo filter object
+ * @param {number} page - Page number (1-based)
+ * @param {number} limit - Page size (number of products)
  */
-exports.getAllProductsWithSentiment = async (filter) => {
+exports.getAllProductsWithSentiment = async (filter, page = 1, limit = 5) => {
+    const skip = (page - 1) * limit;
     const products = await Product.find(filter)
         .populate('category', 'name')
-        .sort({ createdAt: -1 });
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit);
 
     console.log('[productService] Fetched products:', products.length);
 
