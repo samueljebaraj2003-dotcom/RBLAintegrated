@@ -246,10 +246,10 @@
 /* Cancel Button */
 .cancel-btn {
   background-color: #dc3545;
-  color: white;
+  color: #ffffff;
 }
 
-.cancel-btn:hover {
+.cancel-btn:hover:not(:disabled) {
   background-color: #c82333;
 }
 

@@ -386,7 +386,7 @@ const ProductForm = ({ onBack }) => {
                     <div className="image-upload-container">
                         {formData.image_url ? (
                             <div className="image-preview">
-                                <img src={formData.image_url} alt="Product preview" />
+                                <img src={formData.image_url.startsWith('http') ? formData.image_url : `http://localhost:5000${formData.image_url.startsWith('/') ? formData.image_url : '/' + formData.image_url}`} alt="Product preview" />
                                 <button
                                     type="button"
                                     onClick={() => setFormData(prev => ({ ...prev, image_url: '' }))}

@@ -9,7 +9,10 @@ const workerSchema = new mongoose.Schema(
     address: { type: String, required: true },
     role: { type: String, required: true },
     store: { type: String, required: true },
-    aadharNo: { type: String, required: true }
+    aadharNo: { type: String, required: true },
+    email: { type: String },
+    salary: { type: Number },
+    unit: { type: String }
   },
   {
     timestamps: true

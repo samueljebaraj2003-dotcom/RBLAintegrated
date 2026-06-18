@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import './Towels.css';
-import Header from '../components/Header/Header';
-
-
+import Marquee from './Marquee';
 import { getProductsByCategory } from '../services/publicapi/productAPI';
 
 const Towels = () => {
@@ -60,8 +58,7 @@ const Towels = () => {
 
   return (
     <div className="Towels-container">
-      <Header />
-      
+      <Marquee />
       
       <div className="main-content">
         <h1>Welcome to the Towels Collection!</h1>
@@ -109,7 +106,7 @@ const Towels = () => {
             </div>
             <div
               className="design-option"
-              onClick={() => navigate("/CustomDesignPage")}
+              onClick={() => navigate("/customize/towel")}
               role="button"
               aria-label="Custom Design"
             >

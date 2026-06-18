@@ -1,7 +1,7 @@
 // Architect: SP
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaSearch, FaFilter, FaEye, FaDownload } from 'react-icons/fa';
+import { FaSearch, FaFilter, FaEye, FaDownload, FaMoneyBillWave, FaCheckCircle, FaHourglassHalf, FaTimesCircle } from 'react-icons/fa';
 import { isAdminLoggedIn, getAdminStore } from '../../../services/adminAuthService';
 import axios from 'axios';
 import './Payments.css';
@@ -182,22 +182,65 @@ const Payments = () => {
       <p className="store-info">Manage payments for {adminStore} store</p>
       
       {/* Payment Statistics */}
-      <div className="stats-container">
-        <div className="stat-card">
-          <h3>Total Revenue</h3>
-          <p className="stat-value">₹{paymentStats.totalRevenue?.toFixed(2) || '0.00'}</p>
+      <div className="payments-stats-dashboard">
+        <div className="payments-stat-card revenue">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Total Revenue</span>
+            <div className="stat-icon-wrapper">
+              <FaMoneyBillWave className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">₹{paymentStats.totalRevenue?.toFixed(2) || '0.00'}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">All time</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>Completed Payments</h3>
-          <p className="stat-value">{paymentStats.settledPayments || 0}</p>
+
+        <div className="payments-stat-card completed">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Completed Payments</span>
+            <div className="stat-icon-wrapper">
+              <FaCheckCircle className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{paymentStats.settledPayments || 0}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">Settled</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>Pending Payments</h3>
-          <p className="stat-value">{paymentStats.authorizedPayments || 0}</p>
+
+        <div className="payments-stat-card pending">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Pending Payments</span>
+            <div className="stat-icon-wrapper">
+              <FaHourglassHalf className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{paymentStats.authorizedPayments || 0}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">Authorized</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>Failed/Refunded</h3>
-          <p className="stat-value">{(paymentStats.failedPayments || 0) + (paymentStats.voidedPayments || 0)}</p>
+
+        <div className="payments-stat-card failed">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Failed/Refunded</span>
+            <div className="stat-icon-wrapper">
+              <FaTimesCircle className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{(paymentStats.failedPayments || 0) + (paymentStats.voidedPayments || 0)}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">Voided/Failed</span>
+          </div>
         </div>
       </div>
 

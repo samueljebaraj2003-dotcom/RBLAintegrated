@@ -7,7 +7,7 @@ import { uploadImage } from '../../../services/adminapi/uploadAPI';
 import { isAdminLoggedIn, getAdminStore } from '../../../services/adminAuthService';
 import './ProductForm.css';
 
-const ProductForm = () => {
+const ProductForm = ({ onSuccess, onCancel }) => {
     const navigate = useNavigate();
     const [formData, setFormData] = useState({
         name: '',
@@ -123,7 +123,11 @@ const ProductForm = () => {
             };
 
             await createProduct(productData);
-            navigate('/admin/products'); 
+            if (onSuccess) {
+                onSuccess();
+            } else {
+                navigate('/admin/dashboard', { state: { section: 'products' } });
+            } 
         } catch (error) {
             console.error('Error creating product:', error);
             if (error.response?.status === 401) {
@@ -426,7 +430,13 @@ const ProductForm = () => {
                     <button
                         type="button"
                         className="cancel-btn"
-                        onClick={() => navigate('/admin/products')}
+                        onClick={() => {
+                            if (onCancel) {
+                                onCancel();
+                            } else {
+                                navigate('/admin/dashboard', { state: { section: 'products' } });
+                            }
+                        }}
                         disabled={loading}
                     >
                         Cancel

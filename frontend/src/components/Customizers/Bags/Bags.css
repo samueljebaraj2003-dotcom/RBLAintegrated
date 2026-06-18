@@ -1,0 +1,48 @@
+.bags-layout {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.bags-container {
+  flex: 1;
+  text-align: center;
+}
+
+.bag-preview {
+  width: 400px;
+  height: 400px;
+  margin: 20px auto;
+  border: 2px solid #444;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.sticker-thumb {
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.draggable-sticker {
+  width: 80px;
+  height: 80px;
+  cursor: grab;
+}
+
+.sidebar {
+  width: 180px;
+}
+
+.generate-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #4b2e2e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}

@@ -64,7 +64,7 @@ const OrderDetails = () => {
                 </button>
                 <h1>Order Details</h1>
                 <div className="order-meta">
-                    <p>Order #{order._id.slice(-8)}</p>
+                    <p>Order #{order._id}</p>
                     <p>Placed on: {new Date(order.orderDate).toLocaleDateString()}</p>
                 </div>
             </div>

@@ -14,9 +14,8 @@ mongoose.connect(process.env.MONGO_URI, {
 async function createSuperadmin() {
   const username = 'paul786';
   const password = 'paul9801';
-  const hashedPassword = await bcrypt.hash(password, 10);
 
-  const superadmin = new Superadmin({ username, password: hashedPassword });
+  const superadmin = new Superadmin({ username, password });
 
   try {
     await superadmin.save();

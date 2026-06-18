@@ -19,8 +19,7 @@ const FashionForward = () => {
 
   const moreCategories = [
     { id: 5, title: 'Cupcoaster', link: '/cupcoaster' },
-    { id: 6, title: 'Paperfiles', link: '/paperfiles' },
-    { id: 7, title: 'Bamboo', link: '/bamboo' }
+    { id: 6, title: 'Paperfiles', link: '/paperfiles' }
   ];
 
   // Slider Settings

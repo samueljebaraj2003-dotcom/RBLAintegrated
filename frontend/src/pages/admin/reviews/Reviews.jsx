@@ -1,7 +1,7 @@
 // Architect: SP
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaSearch, FaFilter, FaStar, FaReply, FaTrash, FaEye } from 'react-icons/fa';
+import { FaSearch, FaFilter, FaStar, FaReply, FaTrash, FaEye, FaRegComment, FaStarHalfAlt, FaCheckCircle, FaCommentDots } from 'react-icons/fa';
 import axios from 'axios';
 import './Reviews.css';
 
@@ -176,29 +176,74 @@ const Reviews = () => {
   }
 
   return (
-    <div className="reviews-container">
+    <div className="admin-reviews-container">
       <h1>Reviews Management</h1>
       
       {/* Stats Dashboard */}
-      <div className="stats-dashboard">
-        <div className="stat-card">
-          <h3>Total Reviews</h3>
-          <p className="stat-value">{stats.totalReviews}</p>
+      <div className="reviews-stats-dashboard">
+        <div className="reviews-stat-card total-reviews">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Total Reviews</span>
+            <div className="stat-icon-wrapper">
+              <FaRegComment className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{stats.totalReviews}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">All time</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>Average Rating</h3>
-          <p className="stat-value">
-            {stats.averageRating} {renderStars(Math.round(stats.averageRating))}
-          </p>
+
+        <div className="reviews-stat-card average-rating">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Average Rating</span>
+            <div className="stat-icon-wrapper">
+              <FaStarHalfAlt className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <div className="stat-value-container">
+              <span className="stat-value">{stats.averageRating}</span>
+              <span className="rating-stars-inline">
+                {renderStars(Math.round(stats.averageRating))}
+              </span>
+            </div>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">Out of 5 stars</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>Verified Reviews</h3>
-          <p className="stat-value">{stats.verifiedReviews}</p>
+
+        <div className="reviews-stat-card verified-reviews">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Verified Reviews</span>
+            <div className="stat-icon-wrapper">
+              <FaCheckCircle className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{stats.verifiedReviews}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">Verified purchases</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>Recent Reviews</h3>
-          <p className="stat-value">{stats.recentReviews}</p>
-          <p className="stat-subtitle">Last 30 days</p>
+
+        <div className="reviews-stat-card recent-reviews">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Recent Reviews</span>
+            <div className="stat-icon-wrapper">
+              <FaCommentDots className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{stats.recentReviews}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">Last 30 days</span>
+          </div>
         </div>
       </div>
       

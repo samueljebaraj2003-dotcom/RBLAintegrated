@@ -21,6 +21,34 @@ import './App.css';
 // Axios base URL
 axios.defaults.baseURL = 'http://localhost:5000';
 
+// Global interceptor for expired/invalid tokens (401 Unauthorized)
+axios.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      console.log("Session expired or invalid, logging out...");
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      
+      const path = window.location.pathname;
+      if (path.startsWith('/superadmin')) {
+        if (path !== '/superadmin/login') {
+          window.location.href = '/superadmin/login';
+        }
+      } else if (path.startsWith('/admin')) {
+        if (path !== '/admin/login') {
+          window.location.href = '/admin/login';
+        }
+      } else {
+        if (path !== '/loginsignup') {
+          window.location.href = '/loginsignup';
+        }
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
 // Lazy-loaded pages
 const UserLogin = lazy(() => import('./pages/UserLogin'));
 const AdminLogin = lazy(() => import('./pages/admin/adminlogin'));
@@ -36,7 +64,6 @@ const ProductPages = {
   Napkins: lazy(() => import('./pages/Napkins')),
   Bedsheets: lazy(() => import('./pages/Bedsheets')),
   Cupcoaster: lazy(() => import('./pages/Cupcoaster')),
-  Bamboo: lazy(() => import('./pages/Bamboo')),
   Paperfiles: lazy(() => import('./pages/Paperfiles')),
   CustProduct: lazy(() => import('./pages/custproduct')),
 };
@@ -70,6 +97,15 @@ const SuperAdminPages = {
 const CheckoutPages = {
   CustomDesignPage: lazy(() => import('./pages/CustomDesignPage')),
   UploadDesignAndCheckout: lazy(() => import('./pages/UploadDesignAndCheckout')),
+};
+
+const Customizers = {
+  BedsheetCustomize: lazy(() => import('./components/Customizers/BedSheets/BedSheets')),
+  CupCoasterCustomize: lazy(() => import('./components/Customizers/CupCoaster/CupCoaster')),
+  NapkinCustomize: lazy(() => import('./components/Customizers/NapkinCustomize/NapkinCustomize')),
+  BagCustomize: lazy(() => import('./components/Customizers/Bags/Bags')),
+  PaperFileCustomize: lazy(() => import('./components/Customizers/PaperFileCustomizer/PaperFileCustomizer')),
+  TowelCustomize: lazy(() => import('./components/Customizers/TowelCustomizer/TowelCustomizer')),
 };
 
 const InfoPages = {
@@ -168,6 +204,14 @@ const createRoutes = (components, pathPrefix = '') => {
               {createRoutes(workpage, '')}
               {createRoutes(CheckoutPages, '')}
               {createRoutes(InfoPages, '')}
+
+              {/* Customizer Routes */}
+              <Route path="/customize/bedsheet" element={<MainLayout><Customizers.BedsheetCustomize /></MainLayout>} />
+              <Route path="/customize/cupcoaster" element={<MainLayout><Customizers.CupCoasterCustomize /></MainLayout>} />
+              <Route path="/customize/napkin" element={<MainLayout><Customizers.NapkinCustomize /></MainLayout>} />
+              <Route path="/customize/bag" element={<MainLayout><Customizers.BagCustomize /></MainLayout>} />
+              <Route path="/customize/paperfile" element={<MainLayout><Customizers.PaperFileCustomize /></MainLayout>} />
+              <Route path="/customize/towel" element={<MainLayout><Customizers.TowelCustomize /></MainLayout>} />
 
               {/* Superadmin extras */}
               <Route path="/superadmin/workers" element={<StandalonePage><SuperAdminPages.Workers /></StandalonePage>} />

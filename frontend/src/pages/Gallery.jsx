@@ -5,25 +5,25 @@ import "./Gallery.css";
 
 const employees = [
   {
-    name: "John Doe",
+    name: "Kevin Benedict Prakash",
     position: "Software Engineer",
     image: "https://via.placeholder.com/150",
     achievements: "Developed a scalable app used by 1M+ users."
   },
   {
-    name: "Jane Smith",
+    name: "Ajith Kumar",
     position: "Product Manager",
     image: "https://via.placeholder.com/150",
     achievements: "Successfully launched 5+ products in 2023."
   },
   {
-    name: "Mike Johnson",
+    name: "Samuel Jebaraj",
     position: "UI/UX Designer",
     image: "https://via.placeholder.com/150",
     achievements: "Redesigned the company website, increasing user engagement by 50%."
   },
   {
-    name: "Emily Davis",
+    name: " Jejith Jayan",
     position: "Data Scientist",
     image: "https://via.placeholder.com/150",
     achievements: "Created machine learning models that improved predictions by 30%."

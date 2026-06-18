@@ -15,8 +15,7 @@ const Header = () => {
   const { wishlistCount } = useWishlist();
   const [query, setQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
-  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+
   const [isProductsOpen, setIsProductsOpen] = useState(false);
   const [isworksOpen, setIsworksOpen] = useState(false);
   const [userName, setUserName] = useState("");
@@ -58,20 +57,7 @@ const Header = () => {
     }
   };
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY < lastScrollY || currentScrollY < 50) {
-        setIsHeaderVisible(true);
-      } else if (currentScrollY > 50 && currentScrollY > lastScrollY) {
-        setIsHeaderVisible(false);
-      }
-      setLastScrollY(currentScrollY);
-    };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -151,7 +137,7 @@ const Header = () => {
   };
 
   return (
-    <div className={`header-container ${isHeaderVisible ? "" : "header-hidden"}`}>
+    <div className="header-container">
       <div className="announcement-bar">
         Free Shipping on Orders Above ₹499! | Easy Returns | COD Available
       </div>
@@ -165,20 +151,20 @@ const Header = () => {
         </div>
 
         <div className="top-right">
+          {isAuthenticated && (
+            <div className="user-status-wrapper">
+              <div className="login-indicator">
+                <span className="status-dot"></span>
+                <span>Logged In</span>
+              </div>
+              <div className="user-welcome">
+                <FontAwesomeIcon icon={faUser} className="user-icon" />
+                <span className="user-name">Hi, {userName || 'User'}</span>
+              </div>
+            </div>
+          )}
           <div className="search-container">
             <div className="search-bar">
-              {isAuthenticated && (
-                <>
-                  <div className="login-indicator">
-                    <span className="status-dot"></span>
-                    <span>Logged In</span>
-                  </div>
-                  <div className="user-welcome">
-                    <FontAwesomeIcon icon={faUser} className="user-icon" />
-                    <span className="user-name">Hi, {userName || 'User'}</span>
-                  </div>
-                </>
-              )}
               <input
                 type="text"
                 value={query}
@@ -199,7 +185,7 @@ const Header = () => {
                       onClick={handleProductClick}
                     >
                       <img 
-                        src={product.image_url.startsWith('http') ? product.image_url : `http://localhost:5000${product.image_url}`} 
+                        src={product.image_url ? (product.image_url.startsWith('http') ? product.image_url : `http://localhost:5000${product.image_url}`) : 'https://via.placeholder.com/40'} 
                         alt={product.name}
                         onError={(e) => {
                           console.log('Image failed to load:', product.image_url);
@@ -231,7 +217,7 @@ const Header = () => {
                 </Link>
                 <Link to="/orders" className="account-link orders-link">
                   <FontAwesomeIcon icon={faBoxOpen} />
-                  <span>MY ORDERS</span>
+                  <span>ORDERS</span>
                 </Link>
                 <Link to="/cart" className="account-link cart-link">
                   <FontAwesomeIcon icon={faShoppingCart} />

@@ -39,6 +39,7 @@
 
 .order-meta p {
     margin: 0.2rem 0;
+    word-break: break-all;
 }
 
 .order-details-content {

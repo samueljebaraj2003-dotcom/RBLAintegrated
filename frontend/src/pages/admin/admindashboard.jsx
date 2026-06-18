@@ -1,6 +1,6 @@
 // Architect: SP
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import "./admindashboard.css";
 import { Line, Bar, Pie } from "react-chartjs-2";
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend } from "chart.js";
@@ -81,10 +81,18 @@ const DashboardHome = () => {
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [selectedSection, setSelectedSection] = useState('home');
+  const [selectedSection, setSelectedSection] = useState(location.state?.section || 'home');
   const [isLoading, setIsLoading] = useState(true);
   const [adminInfo, setAdminInfo] = useState(null);
+
+  useEffect(() => {
+    if (location.state?.section) {
+      setSelectedSection(location.state.section);
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+  }, [location, navigate]);
 
   useEffect(() => {
     const checkAuth = async () => {

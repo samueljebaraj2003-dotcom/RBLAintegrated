@@ -82,7 +82,7 @@ const OrderTracking = () => {
                     ← Back to Orders
                 </button>
                 <h1>Track Order</h1>
-                <p className="order-id">Order #{orderId.slice(-8)}</p>
+                <p className="order-id">Order #{orderId}</p>
             </div>
 
             <div className="tracking-content">

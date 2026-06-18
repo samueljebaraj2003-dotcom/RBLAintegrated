@@ -9,6 +9,8 @@ import feature1 from "../components/Assets/v6.png";
 import feature2 from "../components/Assets/v7.png";
 import feature3 from "../components/Assets/v8.png";
 import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 import { FaHandsHelping } from "react-icons/fa";
 
 const Whyvarnam = () => {  // ✅ Capitalized component name
@@ -53,17 +55,19 @@ const Whyvarnam = () => {  // ✅ Capitalized component name
 
       {/* Hero Section */}
       <div className="hero-section">
-        <Slider {...settings}>
-          <div>
-            <img src={img1} alt="Handcrafted Item 1" className="slider-image" />
-          </div>
-          <div>
-            <img src={img2} alt="Handcrafted Item 2" className="slider-image" />
-          </div>
-          <div>
-            <img src={img3} alt="Handcrafted Item 3" className="slider-image" />
-          </div>
-        </Slider>
+        <div className="image-slider-container">
+          <Slider {...settings}>
+            <div>
+              <img src={img1} alt="Handcrafted Item 1" className="slider-image" />
+            </div>
+            <div>
+              <img src={img2} alt="Handcrafted Item 2" className="slider-image" />
+            </div>
+            <div>
+              <img src={img3} alt="Handcrafted Item 3" className="slider-image" />
+            </div>
+          </Slider>
+        </div>
         <div className="content">
         <h2>Breaking Chains, Crafting Dreams</h2>
           <p>

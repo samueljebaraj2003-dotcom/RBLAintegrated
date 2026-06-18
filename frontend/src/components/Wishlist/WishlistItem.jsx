@@ -25,7 +25,7 @@ const WishlistItem = ({ item }) => {
 
     // Get the image URL from the product
     const imageUrl = product.image_url || (product.images && product.images[0]);
-    const fullImageUrl = imageUrl ? `http://localhost:5000${imageUrl}` : '/placeholder.jpg';
+    const fullImageUrl = imageUrl ? (imageUrl.startsWith('http') ? imageUrl : `http://localhost:5000${imageUrl}`) : '/placeholder.jpg';
 
     return (
         
@@ -43,7 +43,7 @@ const WishlistItem = ({ item }) => {
             />
             <CardContent>
                 <div className="wishlist-item-header">
-                    <Typography variant="h6" component="h2" noWrap>
+                    <Typography variant="h6" component="h2" noWrap sx={{ fontWeight: 'bold', color: '#1e293b' }}>
                         {product.name}
                     </Typography>
                     <IconButton 
@@ -51,16 +51,31 @@ const WishlistItem = ({ item }) => {
                         size="small"
                         color="error"
                         className="remove-button"
+                        sx={{ mt: -0.5 }}
                     >
                         <DeleteIcon />
                     </IconButton>
                 </div>
-                <Typography variant="body2" color="text.secondary" noWrap>
+                <Typography variant="body2" color="text.secondary" noWrap sx={{ mb: 1 }}>
                     {product.description}
                 </Typography>
-                <Typography variant="h6" color="primary">
-                    ₹{product.price}
-                </Typography>
+                
+                {product.size && (
+                    <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1 }}>
+                        Size: {product.size.breadth}x{product.size.height} {product.unit?.name || ''}
+                    </Typography>
+                )}
+
+                <div className="wishlist-item-price-row" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <Typography variant="h6" color="primary" sx={{ fontWeight: 'bold', color: '#10b981' }}>
+                        ₹{product.new_price || product.price}
+                    </Typography>
+                    {product.old_price && (
+                        <Typography variant="body2" color="text.secondary" sx={{ textDecoration: 'line-through' }}>
+                            ₹{product.old_price}
+                        </Typography>
+                    )}
+                </div>
             </CardContent>
         </Card>
     );

@@ -1,7 +1,7 @@
 // Architect: SP
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaSearch, FaFilter, FaEye, FaShoppingBag } from 'react-icons/fa';
+import { FaSearch, FaFilter, FaEye, FaShoppingBag, FaUsers, FaUserPlus, FaUserCheck } from 'react-icons/fa';
 import { isAdminLoggedIn, getAdminStore } from '../../../services/adminAuthService';
 import { getStoreUsers, getUserStats, getUserDetails, getUserOrders } from '../../../services/admin/userService';
 import './Users.css';
@@ -166,26 +166,65 @@ const Users = () => {
         <p>Manage customers for {adminStore.charAt(0).toUpperCase() + adminStore.slice(1)} store</p>
       </div>
 
-      <div className="stats-dashboard">
-        <div className="stat-card">
-          <h3>Total Customers</h3>
-          <div className="stat-value">{userStats.totalCustomers}</div>
-          <div className="stat-subtitle">All time</div>
+      <div className="users-stats-dashboard">
+        <div className="users-stat-card total-customers">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Total Customers</span>
+            <div className="stat-icon-wrapper">
+              <FaUsers className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{userStats.totalCustomers}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">All time</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>New Customers</h3>
-          <div className="stat-value">{userStats.newCustomers}</div>
-          <div className="stat-subtitle">Last 30 days</div>
+
+        <div className="users-stat-card new-customers">
+          <div className="stat-card-header">
+            <span className="stat-card-title">New Customers</span>
+            <div className="stat-icon-wrapper">
+              <FaUserPlus className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{userStats.newCustomers}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">Last 30 days</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>Repeat Customers</h3>
-          <div className="stat-value">{userStats.repeatCustomers}</div>
-          <div className="stat-subtitle">Multiple orders</div>
+
+        <div className="users-stat-card repeat-customers">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Repeat Customers</span>
+            <div className="stat-icon-wrapper">
+              <FaUserCheck className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{userStats.repeatCustomers}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">Multiple orders</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>Recent Orders</h3>
-          <div className="stat-value">{userStats.recentOrdersCount}</div>
-          <div className="stat-subtitle">Last 30 days</div>
+
+        <div className="users-stat-card recent-orders">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Recent Orders</span>
+            <div className="stat-icon-wrapper">
+              <FaShoppingBag className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{userStats.recentOrdersCount}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">Last 30 days</span>
+          </div>
         </div>
       </div>
 

@@ -66,172 +66,231 @@
     font-style: italic;
 }
 
-.product-table-container {
-    overflow-x: auto;
-    margin: 0 -1rem;
-    padding: 0 1rem;
+/* Card grid styles */
+.product-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    padding: 1rem 0;
 }
 
-.product-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 1rem;
-}
-
-.product-table th,
-.product-table td {
-    padding: 1rem;
-    text-align: left;
-    border-bottom: 1px solid #eee;
-}
-
-.product-table th {
-    background-color: #f5f5f5;
-    font-weight: 500;
-    color: #333;
-}
-
-.product-table tr:hover {
-    background-color: #f8f9fa;
-}
-
-.product-thumbnail {
-    width: 50px;
-    height: 50px;
-    object-fit: cover;
-    border-radius: 4px;
-    border: 1px solid #ddd;
-}
-
-.actions {
+/* Card styling */
+.admin-product-card {
+    background: #ffffff;
+    border: 1px solid #eef2f6;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
     display: flex;
-    gap: 0.5rem;
+    flex-direction: column;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.edit-btn,
-.delete-btn,
-.status-toggle {
-    padding: 0.5rem;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.2s;
+.admin-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+    border-color: #e2e8f0;
+}
+
+/* Image section */
+.product-card-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    background-color: #f8fafc;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-bottom: 1px solid #f1f5f9;
 }
 
-.edit-btn {
-    background-color: #2196f3;
-    color: white;
+.admin-product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
 }
 
-.edit-btn:hover {
-    background-color: #1976d2;
+.admin-product-card:hover .admin-product-image {
+    transform: scale(1.05);
 }
 
-.delete-btn {
-    background-color: #f44336;
-    color: white;
+.product-category-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(4px);
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-.delete-btn:hover {
-    background-color: #d32f2f;
-}
-
-.status-toggle {
-    background: none;
-    padding: 0;
-    font-size: 1.5rem;
-}
-
-.status-toggle.active {
-    color: #4caf50;
-}
-
-.status-toggle.inactive {
-    color: #9e9e9e;
-}
-
-/* Stock Status Styles */
-.stock-status {
+/* Info section */
+.product-card-info {
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 5px;
-    border-radius: 4px;
-    font-size: 0.9rem;
+    gap: 12px;
+    flex-grow: 1;
 }
 
-.stock-count {
-    font-size: 1.1rem;
-    font-weight: bold;
-    margin-bottom: 2px;
+.product-card-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
 }
 
-.stock-label {
-    font-size: 0.8rem;
-}
-
-.stock-status.in-stock {
-    background-color: #e3f9e5;
-    color: #2b8a3e;
-}
-
-.stock-status.low-stock {
-    background-color: #fff3bf;
-    color: #e67700;
-}
-
-.stock-status.out-of-stock {
-    background-color: #ffe3e3;
-    color: #e03131;
-}
-
-.bulk-stock-update {
+.product-card-details {
     display: flex;
-    gap: 10px;
+    justify-content: space-between;
     align-items: center;
-    margin-left: 10px;
 }
 
-.bulk-stock-update input[type="number"] {
-    width: 120px;
-    padding: 8px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    font-size: 14px;
+.product-card-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #10b981;
 }
 
-.update-stock-btn {
-    padding: 8px 16px;
-    background-color: #4CAF50;
-    color: white;
+.product-card-size {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Status row (stock and active state toggle) */
+.product-card-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px dashed #e2e8f0;
+}
+
+.product-card-stock {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.stock-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.product-card-stock.in-stock {
+    background-color: #ecfdf5;
+    color: #047857;
+}
+.product-card-stock.in-stock .stock-dot {
+    background-color: #10b981;
+}
+
+.product-card-stock.low-stock {
+    background-color: #fffbeb;
+    color: #b45309;
+}
+.product-card-stock.low-stock .stock-dot {
+    background-color: #f59e0b;
+}
+
+.product-card-stock.out-of-stock {
+    background-color: #fff1f2;
+    color: #be123c;
+}
+.product-card-stock.out-of-stock .stock-dot {
+    background-color: #f43f5e;
+}
+
+.product-card-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.toggle-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.status-toggle-btn {
+    background: none;
     border: none;
-    border-radius: 4px;
+    padding: 0;
+    font-size: 24px;
     cursor: pointer;
-    font-size: 14px;
-    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
 }
 
-.update-stock-btn:hover {
-    background-color: #45a049;
+.status-toggle-btn.active {
+    color: #10b981;
 }
 
-.update-stock-btn:disabled {
-    background-color: #cccccc;
-    cursor: not-allowed;
+.status-toggle-btn.inactive {
+    color: #94a3b8;
 }
 
-/* Responsive adjustments */
+/* Actions footer */
+.product-card-actions {
+    display: flex;
+    border-top: 1px solid #f1f5f9;
+}
+
+.product-action-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.2s;
+}
+
+.product-action-btn.edit {
+    color: #3b82f6;
+    border-right: 1px solid #f1f5f9;
+}
+
+.product-action-btn.edit:hover {
+    background-color: #eff6ff;
+}
+
+.product-action-btn.delete {
+    color: #f43f5e;
+}
+
+.product-action-btn.delete:hover {
+    background-color: #fff1f2;
+}
+
+/* Responsive grid adjustments */
 @media (max-width: 1024px) {
     .product-list-container {
         padding: 1rem;
-    }
-
-    .product-table th,
-    .product-table td {
-        padding: 0.75rem;
     }
 }
 
@@ -248,21 +307,10 @@
     .filters select {
         width: 100%;
     }
-
-    .product-table th,
-    .product-table td {
-        padding: 0.5rem;
-        font-size: 0.9rem;
-    }
 }
 
-@media (max-width: 480px) {
-    .product-thumbnail {
-        width: 40px;
-        height: 40px;
-    }
-
-    .actions {
-        flex-direction: column;
+@media (max-width: 640px) {
+    .product-cards-grid {
+        grid-template-columns: 1fr;
     }
 }

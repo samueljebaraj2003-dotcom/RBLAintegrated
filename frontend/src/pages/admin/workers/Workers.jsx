@@ -1,7 +1,7 @@
 // Architect: SP
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaSearch, FaFilter, FaEye, FaEdit, FaTrash, FaPlus, FaUserCog } from 'react-icons/fa';
+import { FaSearch, FaFilter, FaEye, FaEdit, FaTrash, FaPlus, FaUserCog, FaUsers, FaUserTie, FaUserFriends, FaClipboardList } from 'react-icons/fa';
 import { isAdminLoggedIn, getAdminStore } from '../../../services/adminAuthService';
 import { getWorkers, addWorker, updateWorker, deleteWorker } from '../../../services/admin/workerService';
 import { toast } from 'react-toastify';
@@ -194,28 +194,71 @@ const Workers = () => {
   }
 
   return (
-    <div className="workers-container">
+    <div className="admin-workers-container">
       <div className="workers-header">
         <h1>Workers Management</h1>
         <p>Manage store staff for {adminStore.charAt(0).toUpperCase() + adminStore.slice(1)} store</p>
       </div>
 
-      <div className="workers-stats">
-        <div className="stat-card">
-          <h3>Total Workers</h3>
-          <p>{workers.length}</p>
+      <div className="workers-stats-dashboard">
+        <div className="workers-stat-card total-workers">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Total Workers</span>
+            <div className="stat-icon-wrapper">
+              <FaUsers className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{workers.length}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">Active staff</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>Managers</h3>
-          <p>{workers.filter(worker => worker.role === 'Manager').length}</p>
+
+        <div className="workers-stat-card managers">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Managers</span>
+            <div className="stat-icon-wrapper">
+              <FaUserTie className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{workers.filter(worker => worker.role === 'Manager').length}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">Store leadership</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>Sales Associates</h3>
-          <p>{workers.filter(worker => worker.role === 'Sales Associate').length}</p>
+
+        <div className="workers-stat-card sales-associates">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Sales Associates</span>
+            <div className="stat-icon-wrapper">
+              <FaUserFriends className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{workers.filter(worker => worker.role === 'Sales Associate').length}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">Floor staff</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>Other Staff</h3>
-          <p>{workers.filter(worker => !['Manager', 'Sales Associate'].includes(worker.role)).length}</p>
+
+        <div className="workers-stat-card other-staff">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Other Staff</span>
+            <div className="stat-icon-wrapper">
+              <FaClipboardList className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{workers.filter(worker => !['Manager', 'Sales Associate'].includes(worker.role)).length}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">Cashiers & Clerks</span>
+          </div>
         </div>
       </div>
 

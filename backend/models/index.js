@@ -8,6 +8,7 @@ const Category = require('./category');
 const Order = require('./user/Order');
 const Review = require('./user/Review');
 const User = require('./user/User');
+const Design = require('./Design');
 
 // Create and export models
 module.exports = {
@@ -15,8 +16,10 @@ module.exports = {
     Category: Category,
     Order: Order,
     Review: Review,
-    User: User
+    User: User,
+    Design: Design
 };
 // this is the index file for the admin user
 // like the manager file for the cateogeries in the products file 
+
 // 

@@ -73,14 +73,14 @@ const MyOrders = () => {
     }
 
     return (
-        <div className="my-orders">
+        <div className="my-orders-container">
             <h2>My Orders</h2>
             <div className="orders-list">
                 {orders.map((order) => (
                     <div key={order._id} className="order-card">
                         <div className="order-header">
                             <div className="order-info">
-                                <h3>Order #{order._id.slice(-8)}</h3>
+                                <h3>Order #{order._id}</h3>
                                 <p>Placed on: {new Date(order.orderDate).toLocaleDateString()}</p>
                             </div>
                             <span className={`order-status ${getStatusColor(order.orderStatus)}`}>

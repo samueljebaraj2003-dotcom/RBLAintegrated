@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import './Bags.css';
-import Header from '../components/Header/Header';
-
-
+import Marquee from './Marquee';
 import { getProductsByCategory } from '../services/publicapi/productAPI';
 
 const Bags = () => {
@@ -65,8 +63,7 @@ const Bags = () => {
 
   return (
     <div className="bags-container">
-      <Header />
-      
+      <Marquee />
       
       <div className="main-content">
         <h1>Welcome to the Bags Collection!</h1>
@@ -120,7 +117,7 @@ const Bags = () => {
             </div>
             <div
               className="design-option"
-              onClick={() => navigate("/CustomDesignPage")}
+              onClick={() => navigate("/customize/bag")}
               role="button"
               aria-label="Custom Design"
             >

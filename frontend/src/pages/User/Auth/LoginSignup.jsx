@@ -88,7 +88,7 @@ const LoginSignup = () => {
     } else if (name === 'password') {
       setValidationErrors(prev => ({
         ...prev,
-        password: validatePassword(value)
+        password: isLogin ? (value ? '' : 'Password is required') : validatePassword(value)
       }));
     } else if (name === 'confirmPassword') {
       if (value !== formData.password) {
@@ -177,7 +177,7 @@ const LoginSignup = () => {
     
     // Validate before submission
     const emailError = validateEmail(formData.email);
-    const passwordError = validatePassword(formData.password);
+    const passwordError = formData.password ? '' : 'Password is required';
     
     setValidationErrors({
       email: emailError,
@@ -272,7 +272,7 @@ const LoginSignup = () => {
                 disabled={loading}
                 className={validationErrors.password ? 'error' : ''}
               />
-              {formData.password && (
+              {!isLogin && formData.password && (
                 <div className="password-requirements">
                   <p>Password Requirements:</p>
                   <ul>

@@ -1,7 +1,7 @@
 // Architect: SP
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaSearch, FaFilter, FaDownload, FaCalendarAlt } from 'react-icons/fa';
+import { FaSearch, FaFilter, FaDownload, FaCalendarAlt, FaMoneyBillWave, FaShoppingCart, FaBox, FaChartLine } from 'react-icons/fa';
 import { Line, Bar, Doughnut } from 'react-chartjs-2';
 import { isAdminLoggedIn, getAdminStore } from '../../../services/adminAuthService';
 import { getSalesOverview, getSalesReport } from '../../../services/admin/salesService';
@@ -223,26 +223,65 @@ const Sales = () => {
         <p>Sales overview for {adminStore.charAt(0).toUpperCase() + adminStore.slice(1)} store</p>
       </div>
 
-      <div className="stats-dashboard">
-        <div className="stat-card">
-          <h3>Total Revenue</h3>
-          <div className="stat-value">₹{salesData.overview.totalSales.toLocaleString()}</div>
-          <div className="stat-subtitle">All time</div>
+      <div className="sales-stats-dashboard">
+        <div className="sales-stat-card revenue">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Total Revenue</span>
+            <div className="stat-icon-wrapper">
+              <FaMoneyBillWave className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">₹{salesData.overview.totalSales.toLocaleString()}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">All time</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>Total Orders</h3>
-          <div className="stat-value">{salesData.overview.totalOrders}</div>
-          <div className="stat-subtitle">All time</div>
+
+        <div className="sales-stat-card orders">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Total Orders</span>
+            <div className="stat-icon-wrapper">
+              <FaShoppingCart className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{salesData.overview.totalOrders}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">All time</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>Products Sold</h3>
-          <div className="stat-value">{salesData.overview.totalProducts}</div>
-          <div className="stat-subtitle">All time</div>
+
+        <div className="sales-stat-card products">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Products Sold</span>
+            <div className="stat-icon-wrapper">
+              <FaBox className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">{salesData.overview.totalProducts}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">All time</span>
+          </div>
         </div>
-        <div className="stat-card">
-          <h3>Average Order Value</h3>
-          <div className="stat-value">₹{salesData.overview.averageOrderValue.toLocaleString()}</div>
-          <div className="stat-subtitle">Per order</div>
+
+        <div className="sales-stat-card average">
+          <div className="stat-card-header">
+            <span className="stat-card-title">Average Order Value</span>
+            <div className="stat-icon-wrapper">
+              <FaChartLine className="stat-icon" />
+            </div>
+          </div>
+          <div className="stat-card-body">
+            <span className="stat-value">₹{salesData.overview.averageOrderValue.toLocaleString()}</span>
+          </div>
+          <div className="stat-card-footer">
+            <span className="stat-subtitle-badge">Per order</span>
+          </div>
         </div>
       </div>
 

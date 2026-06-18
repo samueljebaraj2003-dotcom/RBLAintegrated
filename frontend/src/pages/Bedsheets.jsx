@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import './Bedsheets.css';
-import Header from '../components/Header/Header';
-
-
+import Marquee from './Marquee';
 import { getProductsByCategory } from '../services/publicapi/productAPI';
 
 const Bedsheets = () => {
@@ -65,8 +63,7 @@ const Bedsheets = () => {
 
   return (
     <div className="bedsheets-container">
-      <Header />
-      
+      <Marquee />
       
       <div className="main-content">
         <h1>Welcome to the Bedsheets Collection!</h1>
@@ -114,7 +111,7 @@ const Bedsheets = () => {
             </div>
             <div
               className="design-option"
-              onClick={() => navigate("/CustomDesignPage")}
+              onClick={() => navigate("/customize/bedsheet")}
               role="button"
               aria-label="Custom Design"
             >

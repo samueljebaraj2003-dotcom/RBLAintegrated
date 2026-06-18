@@ -72,7 +72,7 @@ const EditProduct = () => {
             const adminStore = getAdminStore();
             if (product.store !== adminStore) {
                 setError('You can only edit products from your store');
-                navigate('/admin/products');
+                navigate('/admin/dashboard', { state: { section: 'products' } });
                 return;
             }
             
@@ -91,7 +91,7 @@ const EditProduct = () => {
                 },
                 isActive: product.isActive !== undefined ? product.isActive : true
             });
-            setImagePreview(product.image_url);
+            setImagePreview(product.image_url ? (product.image_url.startsWith('http') ? product.image_url : `http://localhost:5000${product.image_url.startsWith('/') ? product.image_url : '/' + product.image_url}`) : '');
         } catch (error) {
             console.error('Error fetching product:', error);
             if (error.response?.status === 401) {
@@ -165,7 +165,7 @@ const EditProduct = () => {
                 toast.success('Product updated successfully');
             }
             
-            navigate('/admin/products');
+            navigate('/admin/dashboard', { state: { section: 'products' } });
         } catch (error) {
             console.error('Error updating product:', error);
             if (error.response?.status === 401) {
@@ -429,7 +429,7 @@ const EditProduct = () => {
                     <button
                         type="button"
                         className="cancel-btn"
-                        onClick={() => navigate('/admin/products')}
+                        onClick={() => navigate('/admin/dashboard', { state: { section: 'products' } })}
                         disabled={submitting}
                     >
                         Cancel

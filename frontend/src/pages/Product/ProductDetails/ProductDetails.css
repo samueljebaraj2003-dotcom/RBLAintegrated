@@ -8,8 +8,8 @@
 
 .product-main-section {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr; /* Simplified grid layout */
-  gap: 2rem;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 3rem;
   margin-bottom: 2rem;
 }
 

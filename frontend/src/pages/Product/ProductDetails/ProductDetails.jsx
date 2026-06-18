@@ -11,6 +11,7 @@ import ReviewList from '../../User/Reviews/ReviewList';
 import { Sparkles } from 'lucide-react';
 import './ProductDetails.css';
 import ReactMarkdown from 'react-markdown';
+import Marquee from '../../Marquee';
 
 export default function ProductDetails() {
   const { id } = useParams();
@@ -45,7 +46,7 @@ export default function ProductDetails() {
                   : `http://localhost:5000${img.startsWith('/') ? img : '/' + img}`
               )
             : data.data.image_url
-            ? [`http://localhost:5000${data.data.image_url.startsWith('/') ? data.data.image_url : '/' + data.data.image_url}`]
+            ? [data.data.image_url.startsWith('http') ? data.data.image_url : `http://localhost:5000${data.data.image_url.startsWith('/') ? data.data.image_url : '/' + data.data.image_url}`]
             : [];
           setProduct({ ...data.data, images });
           setSelectedImage(0);
@@ -186,17 +187,23 @@ ${reviewsWithStars}`;
 
   return (
     <div className="product-details-container">
+      <Marquee />
       {/* Product Display */}
       <div className="product-main-section">
         <div className="product-images-section">
           {product.images.length > 0 ? (
             <>
-              <img
-                src={product.images[selectedImage]}
-                alt={product.name}
-                className="product-main-image"
-                onError={(e) => (e.target.src = product.image_url || '/placeholder-image.jpg')}
-              />
+              <div className="main-image">
+                <img
+                  src={product.images[selectedImage]}
+                  alt={product.name}
+                  className="product-main-image"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = '/placeholder.jpg';
+                  }}
+                />
+              </div>
               <div className="image-thumbnails">
                 {product.images.map((img, idx) => (
                   <img
@@ -205,12 +212,19 @@ ${reviewsWithStars}`;
                     alt={`${product.name} view ${idx + 1}`}
                     className={`thumbnail ${selectedImage === idx ? 'selected' : ''}`}
                     onClick={() => setSelectedImage(idx)}
-                    onError={(e) => (e.target.src = product.image_url || '/placeholder-image.jpg')}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = '/placeholder.jpg';
+                    }}
                   />
                 ))}
               </div>
             </>
-          ) : <div>No images available</div>}
+          ) : (
+            <div className="main-image">
+              <div className="no-image-placeholder">No images available</div>
+            </div>
+          )}
         </div>
 
         <div className="product-info-section">

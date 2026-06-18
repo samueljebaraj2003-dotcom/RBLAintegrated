@@ -32,7 +32,10 @@ const Products = () => {
                 {activeView === 'list' ? (
                     <ProductList />
                 ) : (
-                    <ProductForm />
+                    <ProductForm 
+                        onSuccess={() => setActiveView('list')} 
+                        onCancel={() => setActiveView('list')} 
+                    />
                 )}
             </div>
         </div>

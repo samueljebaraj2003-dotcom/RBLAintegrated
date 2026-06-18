@@ -1,10 +1,10 @@
 .my-orders-container {
     max-width: 1200px;
-    margin: 2rem auto;
+    margin: 4rem auto;
     padding: 0 1rem;
 }
 
-.my-orders-container h1 {
+.my-orders-container h2 {
     color: #333;
     margin-bottom: 2rem;
     font-size: 2rem;
@@ -41,6 +41,7 @@
     color: #333;
     margin: 0;
     font-size: 1.2rem;
+    word-break: break-all;
 }
 
 .order-info p {

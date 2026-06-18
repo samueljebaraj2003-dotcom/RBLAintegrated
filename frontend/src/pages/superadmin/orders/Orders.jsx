@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { getAllOrders, updateOrderStatus } from '../../../services/superadmin/orderAPI';
+import { getAllOrders, getOrderById, updateOrderStatus } from '../../../services/superadmin/orderAPI';
 import './Orders.css';
-import { FaSearch, FaFilter, FaEye, FaSpinner } from 'react-icons/fa';
+import { FaSearch, FaFilter, FaEye, FaSpinner, FaTimes, FaArrowLeft } from 'react-icons/fa';
 
 const Orders = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [detailLoading, setDetailLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [selectedOrder, setSelectedOrder] = useState(null);
+  const [viewingDetails, setViewingDetails] = useState(false);
+  const [detailError, setDetailError] = useState(null);
   const [filters, setFilters] = useState({
     status: '',
     fromDate: '',
@@ -40,6 +44,26 @@ const Orders = () => {
     }
   };
 
+  const handleViewOrder = async (orderId) => {
+    try {
+      setViewingDetails(true);
+      setDetailLoading(true);
+      setDetailError(null);
+      const order = await getOrderById(orderId);
+      setSelectedOrder(order);
+    } catch (err) {
+      setDetailError(err.message || 'Failed to fetch order details');
+    } finally {
+      setDetailLoading(false);
+    }
+  };
+
+  const handleBackToOrders = () => {
+    setViewingDetails(false);
+    setSelectedOrder(null);
+    setDetailError(null);
+  };
+
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
     setFilters(prev => ({
@@ -66,6 +90,119 @@ const Orders = () => {
   );
   
   if (error) return <div className="error">{error}</div>;
+
+  if (viewingDetails) {
+    return (
+      <div className="orders-container">
+        <div className="order-details-header">
+          <button onClick={handleBackToOrders} className="back-to-orders-btn">
+            <FaArrowLeft /> Back to Orders
+          </button>
+          <h2 className="details-title">Order Details</h2>
+        </div>
+
+        {detailLoading ? (
+          <div className="details-loading">
+            <FaSpinner className="spinner" />
+            <span>Loading order details...</span>
+          </div>
+        ) : detailError ? (
+          <div className="error">{detailError}</div>
+        ) : selectedOrder ? (
+          <div className="order-details-content">
+            <div className="meta-card">
+              <div className="meta-row">
+                <span className="meta-label">Order Number:</span>
+                <span className="meta-value order-num">{selectedOrder.orderNumber || selectedOrder._id}</span>
+              </div>
+              <div className="meta-row">
+                <span className="meta-label">Customer:</span>
+                <span className="meta-value">{selectedOrder.user?.name || 'N/A'}</span>
+              </div>
+              <div className="meta-row">
+                <span className="meta-label">Email:</span>
+                <span className="meta-value">{selectedOrder.user?.email || 'N/A'}</span>
+              </div>
+              <div className="meta-row">
+                <span className="meta-label">Status:</span>
+                <span className="meta-value status-val" style={{ color: getStatusColor(selectedOrder.orderStatus) }}>
+                  {selectedOrder.orderStatus}
+                </span>
+              </div>
+              <div className="meta-row">
+                <span className="meta-label">Order Date:</span>
+                <span className="meta-value">
+                  {new Date(selectedOrder.orderDate).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                  })}
+                </span>
+              </div>
+              <div className="meta-row">
+                <span className="meta-label">Total Amount:</span>
+                <span className="meta-value amount-val">
+                  ₹{selectedOrder.totalAmount?.toFixed(2) || 
+                    selectedOrder.products.reduce((sum, item) => sum + (item.price * item.quantity), 0).toFixed(2)}
+                </span>
+              </div>
+            </div>
+
+            <div className="details-section">
+              <h3 className="section-title">Products</h3>
+              <div className="details-products-table-wrapper">
+                <table className="details-products-table">
+                  <thead>
+                    <tr>
+                      <th className="th-product">Product</th>
+                      <th className="th-quantity text-center">Quantity</th>
+                      <th className="th-price text-right">Price</th>
+                      <th className="th-subtotal text-right">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {selectedOrder.products.map((item, index) => (
+                      <tr key={index}>
+                        <td className="product-name-link">{item.product?.name || 'Unknown Product'}</td>
+                        <td className="text-center">{item.quantity}</td>
+                        <td className="text-right">₹{item.price?.toFixed(2)}</td>
+                        <td className="text-right">₹{(item.price * item.quantity).toFixed(2)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="details-section">
+              <h3 className="section-title">Shipping Address</h3>
+              {selectedOrder.shippingAddress && (selectedOrder.shippingAddress.address || selectedOrder.shippingAddress.fullName) ? (
+                <div className="shipping-address-box">
+                  <p className="shipping-name">{selectedOrder.shippingAddress.fullName || 'N/A'}</p>
+                  <p className="shipping-addr-line">{selectedOrder.shippingAddress.address || 'N/A'}</p>
+                  <p className="shipping-city-line">
+                    {selectedOrder.shippingAddress.city || ''}
+                    {selectedOrder.shippingAddress.city && selectedOrder.shippingAddress.state ? ', ' : ''}
+                    {selectedOrder.shippingAddress.state || ''}
+                    {selectedOrder.shippingAddress.pincode ? ` - ${selectedOrder.shippingAddress.pincode}` : ''}
+                  </p>
+                  {selectedOrder.shippingAddress.phone && (
+                    <p className="shipping-phone"><strong>Phone:</strong> {selectedOrder.shippingAddress.phone}</p>
+                  )}
+                </div>
+              ) : (
+                <div className="shipping-address-box empty">
+                  <p>No shipping address provided.</p>
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="details-error">No order details available.</div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="orders-container">
@@ -180,7 +317,7 @@ const Orders = () => {
                 </td>
                 <td>
                   <button 
-                    onClick={() => window.location.href = `/superadmin/orders/${order._id}`}
+                    onClick={() => handleViewOrder(order._id)}
                     className="view-details-btn"
                   >
                     <FaEye /> View

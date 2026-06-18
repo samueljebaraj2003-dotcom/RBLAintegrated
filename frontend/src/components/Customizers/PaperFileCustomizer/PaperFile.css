@@ -1,0 +1,72 @@
+.paperfile-layout {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.sidebar {
+  width: 150px;
+}
+
+.sticker-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sticker-thumb {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+}
+
+.paperfile-container {
+  flex-grow: 1;
+  text-align: center;
+}
+
+.paperfile-preview {
+  width: 600px;
+  height: 600px; 
+  margin: 0 auto;
+  position: relative;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-size: contain; 
+  background-repeat: no-repeat;
+  background-position: center;
+  overflow: visible; 
+} 
+
+.draggable-sticker {
+  width: 50px;
+  height: 50px;
+  cursor: grab;
+  position: absolute;
+  user-select: none;
+}
+
+.saved-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.saved-design-wrapper {
+  position: relative;
+}
+
+.saved-design-wrapper img {
+  width: 100%;
+  cursor: pointer;
+}
+
+.saved-design-wrapper button {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: rgba(255,255,255,0.8);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}

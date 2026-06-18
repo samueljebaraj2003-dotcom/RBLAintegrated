@@ -18,7 +18,8 @@ const Workers = () => {
     salary: '',
     role: '',
     unit: '',
-    aadharNo: ''
+    aadharNo: '',
+    store: ''
   });
 
   // State for Delete functionality (as before)
@@ -72,7 +73,8 @@ const Workers = () => {
         salary: '',
         role: '',
         unit: '',
-        aadharNo: ''
+        aadharNo: '',
+        store: ''
       });
     } catch (err) {
       setError('Failed to add worker');
@@ -219,6 +221,15 @@ const Workers = () => {
                 <label>Work Unit:</label>
                 <input type="text" name="unit" value={newWorker.unit} onChange={handleInputChange} required />
               </div>
+              <div className="form-group">
+                <label>Store:</label>
+                <select name="store" value={newWorker.store} onChange={handleInputChange} required>
+                  <option value="">Select Store</option>
+                  <option value="Varnam">Varnam</option>
+                  <option value="Sirugugal">Sirugugal</option>
+                  <option value="Vaagai">Vaagai</option>
+                </select>
+              </div>
             </div>
             <div className="form-buttons">
               <button type="button" className="btn cancel-btn" onClick={() => setShowAddForm(false)}>Cancel</button>
@@ -276,6 +287,15 @@ const Workers = () => {
                 <label>Work Unit:</label>
                 <input type="text" name="unit" value={modifyWorker.unit} onChange={handleModifyInputChange} required />
               </div>
+              <div className="form-group">
+                <label>Store:</label>
+                <select name="store" value={modifyWorker.store || ''} onChange={handleModifyInputChange} required>
+                  <option value="">Select Store</option>
+                  <option value="Varnam">Varnam</option>
+                  <option value="Sirugugal">Sirugugal</option>
+                  <option value="Vaagai">Vaagai</option>
+                </select>
+              </div>
             </div>
             <div className="form-buttons">
               <button type="button" className="btn cancel-btn" onClick={() => { setShowModifyModal(false); setModifyWorker(null); }}>Cancel</button>
@@ -296,6 +316,7 @@ const Workers = () => {
               <th>Email</th>
               <th>Phone</th>
               <th>Address</th>
+              <th>Store</th>
               <th>Role</th>
               <th>Salary</th>
               <th>Created At</th>
@@ -313,6 +334,7 @@ const Workers = () => {
                 <td>{worker.email}</td>
                 <td>{worker.phoneNo}</td>
                 <td>{worker.address}</td>
+                <td>{worker.store}</td>
                 <td>
                   <span className={`role-badge ${worker.role.toLowerCase().replace(/\s/g, '-')}`}>
                     {worker.role}

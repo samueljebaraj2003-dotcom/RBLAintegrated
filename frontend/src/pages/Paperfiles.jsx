@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import './Paperfiles.css';
-import Header from '../components/Header/Header';
+
 
 import Marquee from './Marquee';
 import { getProductsByCategory } from '../services/publicapi/productAPI';
@@ -65,7 +65,6 @@ const Paperfiles = () => {
 
   return (
     <div className="paperfiles-container">
-      <Header />
       <Marquee />
       
       <div className="main-content">
@@ -114,7 +113,7 @@ const Paperfiles = () => {
             </div>
             <div
               className="design-option"
-              onClick={() => navigate("/CustomDesignPage")}
+              onClick={() => navigate("/customize/paperfile")}
               role="button"
               aria-label="Custom Design"
             >

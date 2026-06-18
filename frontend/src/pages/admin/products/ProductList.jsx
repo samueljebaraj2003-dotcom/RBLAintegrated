@@ -215,84 +215,84 @@ const ProductList = () => {
 
             {error && <div className="error-message">{error}</div>}
 
-            <div className="product-table-container">
+            <div className="product-cards-grid">
                 {products.length === 0 ? (
                     <div className="no-products">No products found</div>
                 ) : (
-                    <table className="product-table">
-                        <thead>
-                            <tr>
-                                <th>Image</th>
-                                <th>Name</th>
-                                <th>Category</th>
-                                <th>Unit</th>
-                                <th>Size</th>
-                                <th>Price</th>
-                                <th>Stock Status</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {products.map(product => (
-                                <tr key={product._id}>
-                                    <td>
-                                        <img 
-                                            src={product.image_url ? `http://localhost:5000${product.image_url}` : '/placeholder-image.jpg'}
-                                            alt={product.name}
-                                            className="product-thumbnail"
-                                            onError={(e) => {
-                                                console.error('Image failed to load:', e.target.src);
-                                                e.target.src = '/placeholder-image.jpg';
-                                            }}
-                                        />
-                                    </td>
-                                    <td>{product.name}</td>
-                                    <td>{product.category?.name || '-'}</td>
-                                    <td>{product.unit?.name || '-'}</td>
-                                    <td>{product.size ? `${product.size.breadth}x${product.size.height}` : '-'}</td>
-                                    <td>₹{product.new_price}</td>
-                                    <td className={`stock-status ${
+                    products.map(product => (
+                        <div className="admin-product-card" key={product._id}>
+                            <div className="product-card-image-wrapper">
+                                <img 
+                                    src={product.image_url ? `http://localhost:5000${product.image_url}` : '/placeholder-image.jpg'}
+                                    alt={product.name}
+                                    className="admin-product-image"
+                                    onError={(e) => {
+                                        console.error('Image failed to load:', e.target.src);
+                                        e.target.src = '/placeholder-image.jpg';
+                                    }}
+                                />
+                                {product.category && (
+                                    <span className="product-category-badge">
+                                        {product.category.name}
+                                    </span>
+                                )}
+                            </div>
+                            
+                            <div className="product-card-info">
+                                <h3 className="product-card-name" title={product.name}>{product.name}</h3>
+                                
+                                <div className="product-card-details">
+                                    <span className="product-card-price">₹{product.new_price}</span>
+                                    <span className="product-card-size">
+                                        {product.size ? `${product.size.breadth}x${product.size.height}` : '-'} {product.unit?.name || ''}
+                                    </span>
+                                </div>
+
+                                <div className="product-card-status-row">
+                                    <div className={`product-card-stock ${
                                         product.stock === 0 ? 'out-of-stock' : 
                                         product.stock <= 5 ? 'low-stock' : 
                                         'in-stock'
                                     }`}>
-                                        <span className="stock-count">{product.stock}</span>
-                                        <span className="stock-label">
+                                        <span className="stock-dot"></span>
+                                        <span className="stock-text">
                                             {product.stock === 0 ? 'Out of Stock' :
-                                             product.stock <= 5 ? 'Low Stock' :
-                                             'In Stock'}
+                                             product.stock <= 5 ? `Low Stock (${product.stock})` :
+                                             `In Stock (${product.stock})`}
                                         </span>
-                                    </td>
-                                    <td>
+                                    </div>
+                                    
+                                    <div className="product-card-toggle">
+                                        <span className="toggle-label">{product.isActive ? 'Active' : 'Inactive'}</span>
                                         <button
-                                            className={`status-toggle ${product.isActive ? 'active' : 'inactive'}`}
+                                            className={`status-toggle-btn ${product.isActive ? 'active' : 'inactive'}`}
                                             onClick={() => handleToggleActive(product._id)}
-                                            title={product.isActive ? 'Active' : 'Inactive'}
+                                            title={product.isActive ? 'Deactivate' : 'Activate'}
                                         >
                                             {product.isActive ? <FaToggleOn /> : <FaToggleOff />}
                                         </button>
-                                    </td>
-                                    <td className="actions">
-                                        <button
-                                            onClick={() => navigate(`/admin/products/edit/${product._id}`)}
-                                            className="edit-btn"
-                                            title="Edit"
-                                        >
-                                            <FaEdit />
-                                        </button>
-                                        <button
-                                            onClick={() => handleDelete(product._id)}
-                                            className="delete-btn"
-                                            title="Delete"
-                                        >
-                                            <FaTrash />
-                                        </button>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="product-card-actions">
+                                <button
+                                    onClick={() => navigate(`/admin/products/edit/${product._id}`)}
+                                    className="product-action-btn edit"
+                                    title="Edit"
+                                >
+                                    <FaEdit /> Edit
+                                </button>
+                                <button
+                                    onClick={() => handleDelete(product._id)}
+                                    className="product-action-btn delete"
+                                    title="Delete"
+                                >
+                                    <FaTrash /> Delete
+                                </button>
+                            </div>
+                        </div>
+                    ))
                 )}
             </div>
         </div>
